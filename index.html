@@ -9,7 +9,7 @@
 <meta property="og:title" content="Youanna & De Wet — Wedding Invitation">
 <meta property="og:description" content="A special invitation to celebrate the wedding of Youanna & De Wet on December 23, 2026.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/couple-photo.jpg">
+<meta property="og:image" content="pic.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
@@ -164,6 +164,20 @@ body.opened .ch,body.opened .t-names em{animation:chIn 1.4s cubic-bezier(.2,.7,.
 .pc-date{font:400 1.55rem var(--serif)}
 .pc-time{font:italic 400 1.1rem var(--serif)}
 .pc-foot{font:italic 400 1.15rem var(--serif);color:var(--gold)}
+
+.btn-sm{padding:.95em 1.3em;font-size:.66rem}
+.cal-row{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:2.2rem}
+.g-actions{display:flex;flex-direction:column;align-items:center;gap:1rem;margin-top:2.6rem}
+.spark{position:fixed;left:0;top:0;z-index:9;width:6px;height:6px;border-radius:50%;background:#C6A66B;pointer-events:none}
+
+.petal.heart{background:none;border-radius:0}
+.petal svg,.spark svg{width:100%;height:100%;display:block}
+.spark.lv{background:none;border-radius:0}
+@keyframes beat{0%,100%{scale:1}15%{scale:1.22}30%{scale:1}45%{scale:1.14}}
+body.opened .t-names em{animation:chIn 1.4s cubic-bezier(.2,.7,.2,1) .9s both,beat 1.8s ease-in-out 2.8s infinite}
+.love{position:absolute;left:50%;bottom:-22px;translate:-50% 0;z-index:4;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:var(--white);color:#C98F8A;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(107,88,69,.22)}
+.love svg{width:20px;height:20px;animation:beat 1.6s ease-in-out infinite}
+.beat-heart{width:30px;color:#D9A9A0;opacity:var(--s);animation:beat 1.6s ease-in-out infinite}
 </style>
 </head>
 <body class="locked">
@@ -180,6 +194,7 @@ body.opened .ch,body.opened .t-names em{animation:chIn 1.4s cubic-bezier(.2,.7,.
       <circle cx="60" cy="14" r="6" fill="#F8F5EF"/><circle cx="60" cy="14" r="2" fill="#C6A66B"/>
     </g>
   </symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.6 4.5 6.4 4.5c2.1 0 3.8 1.2 5.6 3.2 1.8-2 3.5-3.2 5.6-3.2 3.8 0 5.5 3.9 4 7.3C19.5 16.4 12 21 12 21z"/></symbol>
 </svg>
 
 <!-- ENVELOPE INTRO -->
@@ -233,7 +248,8 @@ body.opened .ch,body.opened .t-names em{animation:chIn 1.4s cubic-bezier(.2,.7,.
       </div>
       <p class="t-invite">Together with their families, invite you to celebrate their wedding.</p>
       <figure class="t-frame" id="frame">
-        <div class="frame-inner"><img id="couplePhoto" src="https://drive.google.com/file/d/1IA19E4DCgprdBgAhFyxR0MIa0RDwPzQ0/view?usp=sharing" alt="Youanna and De Wet" width="800" height="1000"><i class="shine"></i></div>
+        <div class="frame-inner"><img id="couplePhoto" src="pic.jpg" alt="Youanna and De Wet" width="800" height="1000"><i class="shine"></i></div>
+        <button class="love" id="loveBtn" type="button" aria-label="Send some love"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg></button>
       </figure>
       <p class="hint" aria-hidden="true"><span>Scroll</span><i></i></p>
     </div>
@@ -267,6 +283,10 @@ body.opened .ch,body.opened .t-names em{animation:chIn 1.4s cubic-bezier(.2,.7,.
       <div><b id="cd-s">00</b><span>Seconds</span></div>
     </div>
     <p class="reveal done" id="cdDone" hidden>Today is the day. We’re getting married!</p>
+    <div class="reveal cal-row">
+      <a class="btn btn-sm" id="gcal" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+      <button class="btn btn-sm" id="icsBtn" type="button">Apple / Outlook (.ics)</button>
+    </div>
   </section>
 
   <!-- Personal guest invitation -->
@@ -292,11 +312,15 @@ body.opened .ch,body.opened .t-names em{animation:chIn 1.4s cubic-bezier(.2,.7,.
           <p class="pc-day" data-bind="weekday"></p>
           <p class="pc-date" data-bind="longDate"></p>
           <p class="pc-time" data-bind="time"></p>
-          <p class="pc-foot">With Love</p>
+          <p class="pc-foot">With Love ♥</p>
         </div>
       </article>
       <p class="g-hint">Take a screenshot, or save it as an image.</p>
       <button class="btn" id="saveCard" type="button">Save as image</button>
+    </div>
+    <div class="reveal g-actions">
+      <button class="btn" id="rsvpBtn" type="button" hidden>Confirm attendance on WhatsApp</button>
+      <button class="btn" id="shareBtn" type="button">Share this invitation</button>
     </div>
   </section>
 
@@ -304,6 +328,7 @@ body.opened .ch,body.opened .t-names em{animation:chIn 1.4s cubic-bezier(.2,.7,.
   <section class="scene alt" id="closing" style="--len:240vh">
     <div class="stage col">
       <svg class="sprig-sm" viewBox="0 0 120 240" aria-hidden="true"><use href="#sprig"/></svg>
+      <svg class="beat-heart" viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg>
       <h2 class="c-title">We can’t wait to celebrate with you.</h2>
       <p class="sign">With Love,<br><span data-bind="coupleNames"></span></p>
       <p class="powered">Powered by Love</p>
@@ -319,7 +344,8 @@ const CONFIG = {
   date: "2026-12-23",          // YYYY-MM-DD
   time: "",                    // 24h "HH:MM" e.g. "17:30". Leave "" until announced.
   mapsUrl: "https://goo.gl/maps/bka5rkCyNppaiHrV6?g_st=aw",
-  music: "assets/wedding-music.mp3" // replace the file, or change this path
+  whatsapp: "",                // RSVP number, digits with country code e.g. "201001234567". Leave "" to hide the RSVP button
+  music: "music.mp3" // replace the file, or change this path
 };
 /* ======================================================== */
 
@@ -363,6 +389,7 @@ const CONFIG = {
     opened = true;
     intro.classList.add("open");
     startMusic(true);                       // user gesture: safe to try playback
+    setTimeout(() => { const r = $("envelope").getBoundingClientRect(); loveBurst(r.left + r.width / 2, r.top + r.height / 2, 40); }, 1300);
     setTimeout(() => {
       site.hidden = false;
       window.scrollTo(0, 0);
@@ -437,7 +464,7 @@ const CONFIG = {
     n.textContent = guestName;
     n.style.fontSize = L <= 12 ? "2.6rem" : L <= 20 ? "2rem" : "1.5rem";
     gRes.hidden = false; gRes.classList.remove("pop"); void gRes.offsetWidth; gRes.classList.add("pop");
-    if (scroll) setTimeout(() => $("pcard").scrollIntoView({ behavior: "smooth", block: "center" }), 150);
+    if (scroll) { setTimeout(() => $("pcard").scrollIntoView({ behavior: "smooth", block: "center" }), 150); setTimeout(burst, 800); }
   }
   gForm.addEventListener("submit", (e) => { e.preventDefault(); showCard(gInput.value, true); });
   const qName = new URLSearchParams(location.search).get("name");   // e.g. index.html?name=Ahmed
@@ -470,7 +497,7 @@ const CONFIG = {
     t(bind.weekday.toUpperCase(), 1180, "400 34px Jost, sans-serif", "#C6A66B", "14px");
     t(bind.longDate, 1290, "84px " + serif, "#6B5845", "0px", W - 200);
     t(bind.time, 1390, "italic 58px " + serif, "#6B5845");
-    t("With Love", 1620, "italic 54px " + serif, "#C6A66B");
+    t("With Love ♥", 1620, "italic 54px " + serif, "#C6A66B");
     c.toBlob((b) => {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(b); a.download = "wedding-invitation.png";
@@ -480,18 +507,89 @@ const CONFIG = {
   }
   $("saveCard").addEventListener("click", saveCard);
 
+
+  /* ---- Add to calendar ---- */
+  const p2 = (n) => String(n).padStart(2, "0");
+  const ymd = (d) => d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate());
+  const ymdhms = (d) => ymd(d) + "T" + p2(d.getHours()) + p2(d.getMinutes()) + "00";
+  const allDay = !CONFIG.time;
+  const calStart = allDay ? ymd(dateOnly) : ymdhms(target);
+  const calEnd = allDay ? ymd(new Date(Y, M - 1, D + 1)) : ymdhms(new Date(target.getTime() + 5 * 3600e3));
+  const calTitle = "Wedding of " + bind.coupleNames;
+  const calNote = "You are warmly invited. Location: " + CONFIG.mapsUrl;
+  $("gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(calTitle) +
+    "&dates=" + calStart + "/" + calEnd + "&details=" + encodeURIComponent(calNote) + "&location=" + encodeURIComponent(CONFIG.mapsUrl);
+  $("icsBtn").addEventListener("click", () => {
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wedding Invitation//EN", "BEGIN:VEVENT",
+      "UID:" + Date.now() + "@wedding-invitation",
+      "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z",
+      allDay ? "DTSTART;VALUE=DATE:" + calStart : "DTSTART:" + calStart,
+      allDay ? "DTEND;VALUE=DATE:" + calEnd : "DTEND:" + calEnd,
+      "SUMMARY:" + calTitle, "DESCRIPTION:" + calNote, "LOCATION:" + CONFIG.mapsUrl,
+      "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Wedding tomorrow", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "wedding-invitation.ics";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  });
+
+  /* ---- WhatsApp RSVP + share ---- */
+  const rsvp = $("rsvpBtn");
+  if (CONFIG.whatsapp) {
+    rsvp.hidden = false;
+    rsvp.addEventListener("click", () => {
+      const who = guestName ? "I’m " + guestName + ". " : "";
+      const msg = "Hello! " + who + "I’d love to confirm my attendance at the wedding of " + bind.coupleNames + " on " + bind.longDate + ".";
+      window.open("https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    });
+  }
+  $("shareBtn").addEventListener("click", async () => {
+    const url = location.origin === "null" || location.protocol === "file:" ? location.href : location.origin + location.pathname;
+    const data = { title: calTitle, text: "You are invited to the wedding of " + bind.coupleNames + " — " + bind.longDate, url };
+    const b = $("shareBtn"), old = b.textContent;
+    try {
+      if (navigator.share) { await navigator.share(data); return; }
+      await navigator.clipboard.writeText(url); b.textContent = "Link copied";
+    } catch (e) { if (e && e.name === "AbortError") return; b.textContent = "Copy the address bar link"; }
+    setTimeout(() => { b.textContent = old; }, 2200);
+  });
+
+  /* ---- Love burst: hearts + gold sparkles ---- */
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg>';
+  const LOVE_COLORS = ["#D9A9A0", "#C6A66B", "#E8C3BA", "#C98F8A"];
+  function loveBurst(cx, cy, n) {
+    if (reduce) return;
+    for (let i = 0; i < n; i++) {
+      const heart = Math.random() < 0.6, el = document.createElement("i"), a = Math.random() * 6.283, d = 70 + Math.random() * 170;
+      const size = heart ? 12 + Math.random() * 16 : 3 + Math.random() * 5;
+      el.className = "spark" + (heart ? " lv" : ""); el.style.width = el.style.height = size + "px";
+      if (heart) { el.innerHTML = HEART; el.style.color = LOVE_COLORS[i % 4]; }
+      document.body.appendChild(el);
+      const dx = Math.cos(a) * d, dy = Math.sin(a) * d - 70, rot = (Math.random() - 0.5) * 80;
+      el.animate([{ transform: "translate(" + cx + "px," + cy + "px) scale(.4) rotate(0deg)", opacity: 1 },
+        { transform: "translate(" + (cx + dx) + "px," + (cy + dy) + "px) scale(1) rotate(" + rot + "deg)", opacity: 1, offset: 0.55 },
+        { transform: "translate(" + (cx + dx * 1.1) + "px," + (cy + dy - 60) + "px) scale(.7) rotate(" + rot * 1.4 + "deg)", opacity: 0 }],
+        { duration: 1300 + Math.random() * 900, easing: "cubic-bezier(.15,.7,.3,1)" }).onfinish = () => el.remove();
+    }
+  }
+  function burst() { const r = $("pcard").getBoundingClientRect(); loveBurst(r.left + r.width / 2, r.top + r.height / 2, 36); }
+  $("loveBtn").addEventListener("click", (e) => { e.stopPropagation(); const r = e.currentTarget.getBoundingClientRect(); loveBurst(r.left + r.width / 2, r.top, 20); });
+  $("frame").addEventListener("click", (e) => loveBurst(e.clientX, e.clientY, 14));
+
   /* ---- Cinematic scroll engine: smooth scroll progress per scene + petals ---- */
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
-  let started = false;
+  let started = false, finaleDone = false;
   function startEngine() {
     if (started) return; started = true;
     const scenes = [...document.querySelectorAll(".scene")].map((el) => ({ el, cur: -1, last: -1, shows: [...el.querySelectorAll("[data-show]")] }));
     // petals
     const layer = $("petals"), petals = [];
     if (!reduce) for (let i = 0; i < 16; i++) {
-      const el = document.createElement("i"), depth = 0.25 + Math.random() * 0.75, size = 7 + depth * 13;
-      el.className = "petal"; el.style.width = size + "px"; el.style.height = size * 1.25 + "px";
+      const el = document.createElement("i"), depth = 0.25 + Math.random() * 0.75, size = 7 + depth * 13, heart = i % 3 === 0;
+      el.className = "petal" + (heart ? " heart" : "");
+      if (heart) { el.innerHTML = HEART; el.style.width = el.style.height = size * 1.3 + "px"; el.style.color = i % 2 ? "#D9A9A0" : "#C6A66B"; }
+      else { el.style.width = size + "px"; el.style.height = size * 1.25 + "px"; }
       el.style.opacity = 0.25 + depth * 0.45; if (depth < 0.45) el.style.filter = "blur(1.2px)";
       layer.appendChild(el);
       petals.push({ el, x: Math.random(), y: Math.random(), depth, sp: 8 + depth * 22, ph: Math.random() * 6.28, rot: (Math.random() - 0.5) * 60 });
@@ -510,6 +608,10 @@ const CONFIG = {
         if (s.cur !== s.last) {
           s.last = s.cur; s.el.style.setProperty("--p", s.cur.toFixed(4));
           s.shows.forEach((e) => { e.style.visibility = s.cur > parseFloat(e.dataset.show) ? "visible" : "hidden"; });
+        }
+        if (s.el.id === "closing" && s.cur > 0.55 && !finaleDone) {
+          finaleDone = true;
+          [0, 350, 700].forEach((d, i) => setTimeout(() => loveBurst(vw * (0.25 + 0.25 * i), vh * 0.6, 24), d));
         }
       });
       const sy = window.scrollY, h = vh + 40;
