@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>De Wet &amp; Youanna — Engagement Invitation · December 23, 2026</title>
-<meta name="description" content="You are warmly invited to the engagement of Youanna & De Wet on Wednesday, December 23, 2026.">
+<meta name="description" content="You are warmly invited to the engagement of De Wet & Youanna on Wednesday, December 23, 2026.">
 <meta name="theme-color" content="#F8F5EF">
 <meta property="og:title" content="De Wet & Youanna — Engagement Invitation">
 <meta property="og:description" content="A special invitation to celebrate the engagement of De Wet & Youanna on December 23, 2026.">
@@ -239,7 +239,7 @@ body.opened .t-names em{animation:chIn 1.4s cubic-bezier(.2,.7,.2,1) .9s both,be
   <svg class="ic-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
   <span class="music-label" id="musicLabel">Music</span>
 </button>
-<audio id="audio" loop preload="auto"><source src="music.mp3" type="audio/mpeg"></audio>
+<audio id="audio" loop preload="auto"><source src="assets/wedding-music.mp3" type="audio/mpeg"></audio>
 
 <main id="site" class="site" hidden>
   <div class="petals" id="petals" aria-hidden="true"></div>
@@ -256,7 +256,7 @@ body.opened .t-names em{animation:chIn 1.4s cubic-bezier(.2,.7,.2,1) .9s both,be
       </div>
       <p class="t-invite">Together with their families, invite you to celebrate their engagement.</p>
       <figure class="t-frame" id="frame">
-        <div class="frame-inner"><img id="couplePhoto" src="pic.jpg" alt="Youanna and De Wet" width="800" height="1000"><i class="shine"></i></div>
+        <div class="frame-inner"><img id="couplePhoto" src="pic.jpg" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1IA19E4DCgprdBgAhFyxR0MIa0RDwPzQ0&sz=w1600'" alt="De Wet and Youanna" width="800" height="1000"><i class="shine"></i></div>
         <button class="love" id="loveBtn" type="button" aria-label="Send some love"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg></button>
       </figure>
       <p class="hint" aria-hidden="true"><span>Scroll</span><i></i></p>
@@ -375,7 +375,7 @@ const CONFIG = {
   }
   const bind = {
     bride: CONFIG.bride, groom: CONFIG.groom,
-    coupleNames: CONFIG.bride + " & " + CONFIG.groom,
+    coupleNames: CONFIG.groom + " & " + CONFIG.bride,
     weekday: fmt({ weekday: "long" }), day: String(D),
     longDate: fmt({ month: "long", day: "numeric", year: "numeric" }),
     shortDate: fmt({ month: "short", day: "numeric", year: "numeric" }),
@@ -388,7 +388,7 @@ const CONFIG = {
     const t = sp.textContent; sp.textContent = "";
     [...t].forEach((c) => { const s = document.createElement("span"); s.className = "ch"; s.textContent = c; s.style.setProperty("--i", ci++); s.setAttribute("aria-hidden", "true"); sp.appendChild(s); });
   });
-  $("names").setAttribute("aria-label", CONFIG.bride + " and " + CONFIG.groom);
+  $("names").setAttribute("aria-label", CONFIG.groom + " and " + CONFIG.bride);
   $("mapBtn").href = CONFIG.mapsUrl;
 
   /* ---- Envelope ---- */
@@ -449,6 +449,7 @@ const CONFIG = {
   const audio = $("audio"), btn = $("music"), label = $("musicLabel");
   audio.volume = 0.5;
   audio.querySelector("source").src = CONFIG.music;
+  audio.load();                             // start downloading now so it plays instantly on the first tap
   function setUI(on) {
     btn.classList.toggle("playing", on);
     btn.setAttribute("aria-pressed", String(on));
@@ -456,7 +457,6 @@ const CONFIG = {
     label.textContent = on ? "Pause" : "Music";
   }
   function startMusic(quiet) {
-    audio.load();
     const p = audio.play();
     if (p && p.then) p.then(() => setUI(true)).catch(() => { setUI(false); if (!quiet) label.textContent = "Unavailable"; });
   }
